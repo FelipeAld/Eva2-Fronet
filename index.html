@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetClinic · Sistema de Gestión Veterinaria</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body>
+  <!-- ============ PANTALLA DE INICIO (portada) ============ -->
+  <div class="start" id="startScreen">
+    <div class="start__bg"></div>
+    <div class="start__card">
+      <div class="start__logo" id="startLogo">🐾</div>
+      <h1 class="start__name" id="startName">VetClinic</h1>
+      <p class="start__tag">Sistema de Gestión para Clínica Veterinaria</p>
+      <div class="start__info">
+        <p>📍 <span id="startAddr">—</span></p>
+        <p>📞 <span id="startTel">—</span></p>
+        <p>✉️ <span id="startMail">—</span></p>
+        <p>🕐 <span id="startHor">—</span></p>
+      </div>
+      <button class="btn btn--green btn--block start__btn" id="enterBtn">Entrar al Panel →</button>
+      <div class="start__image" aria-label="Animales de la clínica">
+        <img src="Animales.jpg" alt="Animales de la clínica" />
+      </div>
+      <small class="start__foot">© 2026 · Panel informático clínico</small>
+    </div>
+  </div>
+
+  <!-- ============ CONTENEDOR PRINCIPAL ============ -->
+  <div class="app" id="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__logo" id="sidebarLogo">🐾</span>
+        <div class="sidebar__brandText">
+          <strong id="sidebarClinicName">VetClinic</strong>
+          <small>Gestión Clínica</small>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" id="mainNav">
+        <a class="nav__item" data-action="showStart" href="#start">
+          <span class="nav__icon">🏠</span><span class="nav__label">Inicio</span>
+        </a>
+
+        <a class="nav__item is-active" data-view="dashboard" href="#dashboard">
+          <span class="nav__icon">📈</span><span class="nav__label">Dashboard</span>
+        </a>
+
+        <div class="nav__group">
+          <a class="nav__item" data-view="pets" data-toggle="petsSub" href="#pets">
+            <span class="nav__icon">🐾</span><span class="nav__label">Registro de Mascotas</span>
+            <span class="nav__caret">▸</span>
+          </a>
+          <div class="nav__submenu" id="petsSub">
+            <a class="nav__sub" data-action="registerPet" href="#registrar">Registrar Mascota</a>
+            <a class="nav__sub" data-action="updatePets" href="#actualizar">Actualizar Datos</a>
+          </div>
+        </div>
+
+        <a class="nav__item" data-view="medical" href="#medical">
+          <span class="nav__icon">🩺</span><span class="nav__label">Área Médica</span>
+        </a>
+        <a class="nav__item" data-view="agenda" href="#agenda">
+          <span class="nav__icon">📅</span><span class="nav__label">Agenda</span>
+        </a>
+        <a class="nav__item" data-view="stats" href="#stats">
+          <span class="nav__icon">📊</span><span class="nav__label">Estadísticas</span>
+        </a>
+        <a class="nav__item" data-view="config" href="#config">
+          <span class="nav__icon">⚙️</span><span class="nav__label">Configuración</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <small>© 2026 VetClinic</small>
+      </div>
+    </aside>
+
+    <!-- Overlay para sidebar en móvil -->
+    <div class="sidebar__backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ============ ÁREA DERECHA ============ -->
+    <div class="main">
+      <!-- HEADER -->
+      <header class="header">
+        <button class="header__burger" id="burgerBtn" title="Menú" aria-label="Menú">☰</button>
+        <h1 class="header__title" id="viewTitle">Dashboard</h1>
+        <div class="header__right">
+          <div class="header__clock" id="headerClock"></div>
+          <div class="header__avatar" id="headerAvatar" title="Clínica">VC</div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO -->
+      <main class="content" id="content">
+        <!-- Las vistas se inyectan dinámicamente vía JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ MODAL GENÉRICO ============ -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="modal"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true">
+      <div class="modal__head">
+        <h2 class="modal__title" id="modalTitle">Título</h2>
+        <button class="modal__close" data-close="modal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL SECUNDARIO (anidado: calendarios / historial) ============ -->
+  <div class="modal" id="modal2" aria-hidden="true">
+    <div class="modal__backdrop" data-close="modal2"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true">
+      <div class="modal__head">
+        <h2 class="modal__title" id="modal2Title">Título</h2>
+        <button class="modal__close" data-close="modal2" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal__body" id="modal2Body"></div>
+    </div>
+  </div>
+
+  <!-- ============ CONFIRMACIÓN ============ -->
+  <div class="modal modal--sm" id="confirm" aria-hidden="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true">
+      <div class="modal__head">
+        <h2 class="modal__title" id="confirmTitle">Confirmar</h2>
+      </div>
+      <div class="modal__body">
+        <p id="confirmMsg">¿Está seguro?</p>
+        <div class="form__actions">
+          <button class="btn btn--ghost" id="confirmNo">Cancelar</button>
+          <button class="btn btn--danger" id="confirmYes">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTENEDOR DE TOASTS ============ -->
+  <div class="toasts" id="toasts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
